@@ -1,0 +1,19 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# 공고 원문은 저장소에 넣지 않는다 (scripts/fetch_fixtures.py로 받음)
+tests/fixtures/*.txt
+tests/fixtures/*.pdf
+.hypothesis/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.env
