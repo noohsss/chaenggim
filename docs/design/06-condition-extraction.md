@@ -53,6 +53,7 @@
 | `health_insurance_type` | 열거 | 건강보험 | `employee`, `regional`, `dependent` |
 | `health_insurance_premium` | 금액 구간 | 월 건보료 구간 | 정확한 금액 대신 구간 (F-01) |
 | `health_insurance_payer_premium` | 금액 구간 | 피부양자일 때 부양자 월 건보료 | 공고가 부양자 부과액 기준 |
+| `health_insurance_payer_type` | 열거 | 피부양자일 때 부양자 가입 형태 | `employee`, `regional`. 공고 기준표가 가입 형태별이라 조회 키로 필요 (구현 중 추가, 2026-12-18) |
 | `household_monthly_income` | 금액 구간 | 건보료를 모를 때만 | 중위소득 % 어림용 |
 | `median_income_pct` | 비율 구간 + 출처 | 직접 입력 없음 | 건보료 기준표 또는 가구 월 소득에서 계산. 출처 `premium`/`estimated` (기획 03 F-01) |
 | `basic_livelihood`, `near_poverty` | 불리언 | 수급자·차상위 | |
