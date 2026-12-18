@@ -77,6 +77,7 @@ CLAUDE.md의 "검증된 PR은 자동 머지" 예외 목록을 보고 고른다.
   gh api -X PUT repos/noohsss/chaenggim/pulls/<번호>/ccr/auto_merge -f merge_method=squash
   ```
   (Claude Code 원격 환경 밖에서는 `gh pr merge <번호> --auto --squash`)
+  CI가 이미 통과해 "clean status" 오류가 나면 자동 머지를 걸 수 없으니 바로 squash 머지한다 (`gh api -X PUT repos/noohsss/chaenggim/pulls/<번호>/merge -f merge_method=squash`).
 - 예외에 해당하면 `needs-review` 라벨을 붙이고 자동 머지를 켜지 않는다. PR 설명 맨 위에 왜 사람 확인이 필요한지 한 줄 쓴다.
   ```bash
   gh api repos/noohsss/chaenggim/issues/<번호>/labels -f "labels[]=needs-review"
