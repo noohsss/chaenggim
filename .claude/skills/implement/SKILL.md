@@ -68,4 +68,17 @@ PR은 `.github/pull_request_template.md`를 채워서 연다. 반드시 적을 �
 - 검증 결과 (verify 출력 요약, 테스트 수)
 - LLM 호출이 있으면 호출당 토큰·비용 어림
 
-PR을 연 뒤 링크를 상훈에게 알리고, CI 결과를 확인한다. 머지는 상훈이 한다.
+## 8. 자동 머지
+
+CLAUDE.md의 "검증된 PR은 자동 머지" 예외 목록을 보고 고른다.
+
+- 예외에 해당하지 않으면 자동 머지(squash)를 켠다. CI가 통과하면 GitHub가 머지하고 브랜치를 지운다.
+  ```bash
+  gh api -X PUT repos/noohsss/chaenggim/pulls/<번호>/ccr/auto_merge -f merge_method=squash
+  ```
+  (Claude Code 원격 환경 밖에서는 `gh pr merge <번호> --auto --squash`)
+- 예외에 해당하면 `needs-review` 라벨을 붙이고 자동 머지를 켜지 않는다. PR 설명 맨 위에 왜 사람 확인이 필요한지 한 줄 쓴다.
+  ```bash
+  gh api repos/noohsss/chaenggim/issues/<번호>/labels -f "labels[]=needs-review"
+  ```
+- PR 링크와 자동 머지 여부를 상훈에게 알리고, CI가 실패하면 원인을 고쳐 다시 푸시한다.
