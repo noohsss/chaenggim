@@ -1,4 +1,4 @@
-"""조건 추출 지시문. 규칙은 지시문에 적고 샘플링 값(temperature)은 쓰지 않는다 (Gemini 3.6 권고)."""
+"""조건 추출 지시문. 규칙은 지시문에 적고 샘플링 값(temperature)은 쓰지 않는다 (최신 Claude 모델은 받지 않음)."""
 
 from __future__ import annotations
 

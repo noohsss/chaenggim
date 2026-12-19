@@ -5,7 +5,7 @@ description = "챙김: 청년 정책 조건 추출과 자격 판정"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
-    "google-genai>=3.11.1",
+    "anthropic>=2.23.0",
     "pydantic>=2.14.4",
 ]
 
