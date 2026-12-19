@@ -132,7 +132,7 @@ LLM은 문장 단위 JSON을 차례로 낸다.
 | --- | --- |
 | LLM 시간 초과(첫 문장 5초) 또는 오류 | 1회 재시도, 그래도 실패면 검색만 모드로 |
 | JSON 형식 깨짐 | 이미 내보낸 문장은 두고, 나머지는 버린 뒤 "답변이 중간에 끊겼어요, 다시 물어봐 주세요" |
-| 임베딩 실패(모델 로드·추론 오류, 질문 임베딩 300ms 초과) | 키워드 검색만으로 진행 |
+| 임베딩 실패(모델 로드·추론 오류, 질문 임베딩 1초 초과. 겨루기 합격선 p95 300ms보다 넉넉히 둔 실행 중 시간 제한) | 키워드 검색만으로 진행 |
 | 공고가 "변경 확인 중" | 최신 버전 청크로 답하되 "공고가 바뀌어 확인 중이에요" 표시 |
 
 ## 9. 평가
@@ -154,7 +154,7 @@ LLM은 문장 단위 JSON을 차례로 낸다.
 
 | 테이블 | 내용 | 주요 열 |
 | --- | --- | --- |
-| `chunk` | 검색 단위 | `id`, `segment_id`, `notice_version_id`, `policy_id`, `doc_type`, `heading_path`, `text`, `token_count`, `is_latest`, `embedding vector(1024)`, `embed_model` |
+| `chunk` | 검색 단위 | `id`, `segment_id`, `notice_version_id`, `policy_id`, `doc_type`, `heading_path`, `text`, `token_count`, `is_latest`, `embedding vector(1024)`, `embed_model`, `embed_dim` |
 | `policy_alias` | 정책 별칭 | `policy_id`, `alias` |
 | `qa_session` | 대화 | `id`, `user_id`(비회원은 없음), `policy_id`(맥락), `created_at` |
 | `qa_message` | 질문과 답변 | `id`, `session_id`, `question_masked`, `answer` (jsonb, 검사 통과 문장과 인용 위치), `retrieved_chunk_ids`, `mode` (`llm`/`search_only`/`no_evidence`/`crisis`), `model`, `input_tokens`, `output_tokens`, `latency_first_ms`, `created_at` |
