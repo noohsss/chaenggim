@@ -2,6 +2,7 @@
 
 실제 LLM을 부르는 유일한 곳이다. 테스트에서는 부르지 않는다.
 예상 비용: 1회 약 입력 1만·출력(생각 포함) 6천 토큰 → 약 $0.004, 기본 2회 약 $0.008.
+스키마 오류로 재시도하면 그 회차는 최대 약 2배.
 
 실행:
     uv run python scripts/fetch_fixtures.py      # 공고 원문
@@ -34,6 +35,8 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", type=int, default=2)
     args = ap.parse_args()
+    if args.runs < 1:
+        ap.error("--runs는 1 이상")
 
     notice = FIX / "youth_allowance_2026_2.txt"
     if not notice.exists():
@@ -92,7 +95,7 @@ def main() -> int:
             f"판정 일치 {r['judge_agreement']:.1%}, 버린 조건 {len(r['verify']['dropped'])}개, "
             f"토큰 {r['input_tokens']}/{r['output_tokens']}, ${r['cost_usd']}, {r['seconds']}초"
         )
-    print(f"2회 차이 {len(run.report.run_diff)}개, 총 ${summary['total_cost_usd']}")
+    print(f"실행 간 차이 {len(run.report.run_diff)}개 ({args.runs}회 실행), 총 ${summary['total_cost_usd']}")
     print(f"자세한 결과: {OUT / (stamp + '-summary.json')}")
     return 0
 

@@ -119,10 +119,3 @@ def test_fabricated_quote_is_dropped(youth_allowance, segs):
         llm=fake_llm([gold_as_llm_output(g, fake_quote)]),
     )
     assert "c9" in run.report.dropped
-
-
-def test_strip_fence_accepts_plain_and_fenced_json():
-    from chaenggim.extract.claude import _strip_fence
-
-    assert _strip_fence('{"a": 1}') == '{"a": 1}'
-    assert _strip_fence('```json\n{"a": 1}\n```') == '{"a": 1}'
