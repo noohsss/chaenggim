@@ -4,8 +4,8 @@ import json
 
 import pytest
 
+from chaenggim.extract.claude import PRICE_IN, PRICE_OUT, LLMCall
 from chaenggim.extract.evaluate import evaluate
-from chaenggim.extract.gemini import LLMCall
 from chaenggim.extract.llm_schema import ExtractionOutput
 from chaenggim.extract.pipeline import run_extraction
 from chaenggim.extract.segments import Segment
@@ -84,7 +84,7 @@ def test_perfect_extraction_matches_gold(youth_allowance, segs):
     ev = evaluate(run.condition_set, youth_allowance, n_profiles=500)
     assert ev.leaf_precision == ev.leaf_recall == 1.0
     assert ev.judge_agreement == 1.0
-    assert round(run.cost_usd, 4) == round(2 * (12000 * 0.75 + 3000 * 3.75) / 1e6, 4)
+    assert round(run.cost_usd, 4) == round(2 * (12000 * PRICE_IN + 3000 * PRICE_OUT) / 1e6, 4)
 
 
 def test_wrong_threshold_shows_up_in_eval_and_run_diff(youth_allowance, segs):

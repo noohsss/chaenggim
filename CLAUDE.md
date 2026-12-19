@@ -25,21 +25,21 @@
 ## 기술 스택과 제약
 
 - Python 3.13, `uv`로 의존성 관리. FastAPI, Pydantic v2, PostgreSQL 18 (pgvector, pg_bigm), AWS 서울 리전.
-- 상용 LLM·임베딩 API는 **Gemini만** 쓴다 (기본 `gemini-3.6-flash`). OpenAI, Upstage 등 다른 상용 API는 쓰지 않는다. 로컬 모델은 가능.
+- 상용 LLM API는 **Claude만** 쓴다 (기본 `claude-haiku-5-5`). 임베딩은 로컬 모델(design/08 판단 10). OpenAI, Gemini, Upstage 등 다른 상용 API는 쓰지 않는다.
 - LLM 비용 상한: 월 $100 (조건 추출 $20, 답변 $80). 새 LLM 호출을 만들면 호출당 토큰과 비용을 어림해 PR에 적는다 (design/00 5-1).
 
 ## 코드 규칙
 
 - 구조: `src/chaenggim/<모듈>/`. 모듈은 설계문서 단위와 맞춘다: `conditions`(조건 스키마), `judge`(판정 엔진, 07), `extract`(조건 추출, 06). 이후 `ingest`(01), `rag`(08), `agent`(10), `api`(12), `ops`(09).
 - 판정 엔진(`judge`)은 DB·네트워크·LLM·현재 시각을 부르지 않는다. 날짜는 인자로 받는다.
-- LLM 호출은 모듈마다 한 파일(예: `extract/gemini.py`)에만 둔다. 나머지 코드는 호출 함수를 인자로 받아 테스트에서 가짜로 바꿀 수 있게 한다.
+- LLM 호출은 모듈마다 한 파일(예: `extract/claude.py`)에만 둔다. 나머지 코드는 호출 함수를 인자로 받아 테스트에서 가짜로 바꿀 수 있게 한다.
 - 조건과 프로필은 필드 사전(`fields.py`)의 필드만 쓴다. 필드를 추가하면 `FIELD_DICTIONARY_VERSION`을 올리고 design/06 4장 표를 고친다.
 - 타입 힌트 필수 (`mypy` 통과). 데이터 모양은 Pydantic 모델이나 dataclass로. 상태 값은 `StrEnum`이나 `Literal`.
 - 사용자에게 보이는 문구는 한국어 존댓말, 짧게.
 
 ## 보안과 개인정보
 
-- 비밀값(API 키, 토큰)은 환경 변수로만 받는다 (`GEMINI_API_KEY`, `YOUTHCENTER_API_KEY`, `DATA_GO_KR_KEY`). 코드, 테스트, 로그, 커밋, PR에 값을 쓰거나 출력하지 않는다. `DATA_GO_KR_KEY`는 이미 인코딩된 값이라 URL에 그대로 붙인다.
+- 비밀값(API 키, 토큰)은 환경 변수로만 받는다 (`ANTHROPIC_API_KEY`, `YOUTHCENTER_API_KEY`, `DATA_GO_KR_KEY`). 코드, 테스트, 로그, 커밋, PR에 값을 쓰거나 출력하지 않는다. `DATA_GO_KR_KEY`는 이미 인코딩된 값이라 URL에 그대로 붙인다.
 - 소득·건보료·생년월일 같은 민감 값은 로그에 남기지 않고, 저장할 때는 암호화한다 (design/11 7장). 판정 결과에는 원값 대신 표시용 문구만 남긴다.
 - 공고 원문(PDF, HTML, 추출 텍스트)은 저장소에 넣지 않는다. 공공누리 제4유형 같은 이용 조건이 있다. 테스트용 원문은 `scripts/fetch_fixtures.py`로 받고 `.gitignore`에 둔다. 정답 조건 세트처럼 짧은 인용만 담은 파일은 넣어도 된다.
 
@@ -69,6 +69,7 @@
 ## 문서 규칙
 
 - 설계문서에는 결정마다 **판단 근거**를 글로 쓴다: 상황 → 검토한 선택지 → 결정 → 이유(실측·근거) → 대가와 보완. 면접에서 그대로 이야기할 수 있게 쓴다.
+- 라이브러리, 오픈 모델(임베딩·LLM 등), 외부 서비스를 고르면 해당 설계문서에 판단 근거를 남긴다. 후보 비교표(크기·라이선스·성능 수치와 출처), 고른 이유, 대가와 보완을 쓰고, 실측하지 않은 수치는 그렇다고 적는다.
 - 구현하다 설계를 바꾸면 같은 PR에서 해당 문서와 판단 근거를 고친다.
 - 기획문서(`docs/planning`)와 설계문서(`docs/design`)는 섞지 않는다. 문서는 주제별 md 파일 하나씩.
 

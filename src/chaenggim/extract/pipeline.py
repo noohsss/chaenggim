@@ -6,8 +6,8 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 
 from chaenggim.conditions.schema import ConditionSet
+from chaenggim.extract.claude import LLMCall, extract_with_claude
 from chaenggim.extract.convert import to_condition_set
-from chaenggim.extract.gemini import LLMCall, extract_with_gemini
 from chaenggim.extract.prompt import SYSTEM, build_user_prompt
 from chaenggim.extract.segments import Segment, select_eligibility_segments
 from chaenggim.extract.verify import VerifyReport, compare_runs, verify_condition_set
@@ -33,7 +33,7 @@ def run_extraction(
     notice_version_id: str,
     runs: int = 2,
     meta: dict | None = None,
-    llm: Callable[[str, str], LLMCall] = extract_with_gemini,
+    llm: Callable[[str, str], LLMCall] = extract_with_claude,
 ) -> ExtractionRun:
     chosen = select_eligibility_segments(segments)
     user = build_user_prompt(chosen, meta)
