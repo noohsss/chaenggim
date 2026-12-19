@@ -36,4 +36,4 @@
 - 공고 원문은 API가 준 링크로 먼저 받고, 링크가 없거나 원문이 아니면 자동 크롤러로 찾는다 (2026-12-17).
 - 크롤러는 [ir-search](https://github.com/djfksjd/ir-search)의 수집 사이트별 어댑터 방식을 참고한다 (2026-12-17).
 - RAG는 찾기·인용, 자격 판정은 추출 조건 + 규칙 비교 (리서치 원칙).
-- 스택: React Native(Expo), AWS 서울 리전, 기성 관리자 패널, LLM은 Gemini 3.6 Flash 우선, LLM 월 $100 하드 캡 (2026-12-17).
+- 스택: React Native(Expo), AWS 서울 리전, 기성 관리자 패널, LLM은 Claude Haiku 5.5(2026-12-19, Gemini 3.6 Flash에서 변경), 임베딩은 로컬 모델, LLM 월 $100 하드 캡 (2026-12-17).

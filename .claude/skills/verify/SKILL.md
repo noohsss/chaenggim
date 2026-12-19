@@ -32,7 +32,7 @@ uv run pytest -q
 | `judge/` | DB·네트워크·LLM·`datetime.now()`·`date.today()`를 부르지 않는가. 새 규칙에 경계값 테스트가 있는가. 좁혀짐 속성 테스트가 통과하는가 |
 | `extract/` | LLM 출력이 코드 검증(인용 글자 일치, 숫자 근거)을 거치는가. 인용이 틀린 조건을 버리는가 |
 | `conditions/`, `fields.py` | 필드를 바꿨다면 `FIELD_DICTIONARY_VERSION`과 design/06 4장 표를 고쳤는가 |
-| LLM 호출 | 모듈의 LLM 파일(예: `extract/gemini.py`) 밖에서 부르지 않는가. 모델이 Gemini인가. 비용 어림이 있는가 |
+| LLM 호출 | 모듈의 LLM 파일(예: `extract/claude.py`) 밖에서 부르지 않는가. 모델이 Claude인가. 비용 어림이 있는가 |
 | 수집 코드 | robots.txt를 확인하는가. 차단 우회, 브라우저 위장이 없는가. 실패 시 fail-closed인가 |
 | 사용자 문구 | 한국어 존댓말인가. 판정과 다른 말을 하지 않는가 |
 
